@@ -1,0 +1,4 @@
+command,reference_response_time_s,source
+move_arm,0.10,Forage starter notebook reference table
+rotate_joint,0.18,Forage starter notebook reference table
+adjust_grip,0.09,Forage starter notebook reference table
