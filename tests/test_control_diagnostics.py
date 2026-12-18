@@ -8,6 +8,7 @@ from src.control_diagnostics import (
     summarize_timings,
     write_results_csv,
 )
+from src.robotic_arm_simulation import simulate_design
 
 
 def test_benchmark_callable_returns_requested_sample_count():
@@ -48,9 +49,31 @@ def test_benchmark_actions_and_write_csv(tmp_path):
     )
     assert rows[0]["action"] == "example_action"
     assert rows[0]["samples"] == 3
-
     output = write_results_csv(rows, tmp_path / "results" / "benchmark.csv")
     assert output.exists()
     with output.open(newline="", encoding="utf-8") as handle:
         saved = list(csv.DictReader(handle))
     assert saved[0]["action"] == "example_action"
+
+
+def test_task_two_design_model():
+    result = simulate_design(
+        base_response_time_s=0.20,
+        base_durability_score=75,
+        efficiency_factor=0.20,
+        reinforcement_factor=0.10,
+    )
+    assert result["improved_response_time_s"] == pytest.approx(0.16)
+    assert result["improved_durability_score"] == pytest.approx(82.5)
+
+
+@pytest.mark.parametrize(
+    "efficiency, reinforcement",
+    [(-0.1, 0.1), (1.1, 0.1), (0.1, -0.1), (0.1, 1.1)],
+)
+def test_task_two_rejects_out_of_range_factors(efficiency, reinforcement):
+    with pytest.raises(ValueError):
+        simulate_design(
+            efficiency_factor=efficiency,
+            reinforcement_factor=reinforcement,
+        )
