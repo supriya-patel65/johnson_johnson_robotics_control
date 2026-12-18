@@ -1,12 +1,6 @@
 # Notebooks
 
-The analysis notebook will be added after the original Forage task instructions and code are reviewed.
+- `Control_System_Diagnostic_Notebook.ipynb`: Task 1 command timing, comparison with task reference values, and code-level diagnosis.
+- `Robotic_Arm_Design_Simulation.ipynb`: Task 2 efficiency and reinforcement scenario calculations.
 
-Recommended workflow:
-1. Load the task-provided input.
-2. Confirm the expected behaviour and the operation being measured.
-3. Run warm-ups followed by repeated measurements.
-4. Report mean, median, standard deviation, minimum, maximum, and 95th-percentile latency.
-5. Plot the distribution and compare actions only when measurements use the same conditions.
-
-The reusable timing functions are in `src/control_diagnostics.py`. They measure Python call duration and do not directly measure hardware or end-to-end device latency.
+Open Jupyter from the repository root so the notebooks can import the `src` package. Run all cells before committing generated CSV outputs. The notebooks intentionally do not contain pre-filled machine-specific measured results.
