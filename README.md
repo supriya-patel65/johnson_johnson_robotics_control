@@ -1,18 +1,15 @@
 # Johnson & Johnson Robotics Control Diagnostics
 
-A Python-based project workspace for the Johnson & Johnson MedTech virtual experience. The repository is intended to hold the task implementation, reproducible control-response measurements, diagnostic analysis, and a concise technical report.
+A Python portfolio project based on the **Johnson & Johnson MedTech Robotics & Controls** virtual experience hosted by Forage. It covers control-response diagnostics and a simplified design-factor simulation.
 
-> **Data integrity note:** The original task instructions, source code, and measurements have not yet been located among the files available in this chat. No response-time values, root causes, or performance improvements are claimed in this initial scaffold. Those will be added only after the supplied task materials are checked.
+## Project contents
 
-## Project goals
+- **Task 1 — Control diagnostics:** repeated timing of `move_arm`, `rotate_joint`, and `adjust_grip`; comparison with the reference values in the task notebook; code-level diagnosis of the simulated blocking wait.
+- **Task 2 — Design simulation:** calculation of scenario response-time and durability changes using the factors in the task model.
+- **Tests:** automated checks for timing utilities, CSV export, input validation, and the design formulas.
+- **Report:** concise technical notes on findings, assumptions, and limitations.
 
-- Reproduce the behaviour described in the task.
-- Measure execution or response time using repeatable test cases.
-- Summarise measurements with appropriate descriptive statistics.
-- Identify and document the cause of any observed issue.
-- Validate any code change against the original task requirements.
-
-## Repository layout
+## Repository structure
 
 ```text
 .
@@ -21,18 +18,23 @@ A Python-based project workspace for the Johnson & Johnson MedTech virtual exper
 ├── data/
 │   └── README.md
 ├── notebooks/
+│   ├── Control_System_Diagnostic_Notebook.ipynb
+│   ├── Robotic_Arm_Design_Simulation.ipynb
 │   └── README.md
 ├── reports/
+│   ├── Diagnostic_Report.md
 │   └── README.md
 ├── src/
-│   └── control_diagnostics.py
+│   ├── __init__.py
+│   ├── control_diagnostics.py
+│   └── robotic_arm_simulation.py
 └── tests/
     └── test_control_diagnostics.py
 ```
 
 ## Setup
 
-Use Python 3.10 or newer.
+Python 3.10 or newer is recommended.
 
 ```bash
 git clone https://github.com/supriya-patel65/johnson_johnson_robotics_control.git
@@ -42,33 +44,45 @@ python -m venv .venv
 
 Activate the environment:
 
-- Windows PowerShell: `.venv\Scripts\Activate.ps1`
+- Windows PowerShell: `.venv\\Scripts\\Activate.ps1`
 - macOS/Linux: `source .venv/bin/activate`
 
-Install dependencies:
+Install packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Running tests
+## Run the notebooks
+
+Open Jupyter from the repository root:
+
+```bash
+jupyter notebook
+```
+
+Run the Task 1 notebook to collect baseline response-time measurements. Run the Task 2 notebook to calculate and visualize the design-factor scenario. The notebooks export their results into `data/`.
+
+## Run automated tests
 
 ```bash
 python -m pytest
 ```
 
-## Analysis workflow
+## Technical note
 
-1. Add the original task inputs and permitted datasets under `data/`.
-2. Place the analysis notebook in `notebooks/`.
-3. Run benchmarks using the supplied implementation and test cases.
-4. Save reproducible outputs and plots.
-5. Write the diagnosis and validated recommendations in `reports/`.
+The Forage starter Task 1 notebook models command delays with `time.sleep`. In particular, its `rotate_joint` branch contains an explicit 0.15-second blocking wait. The starter's arithmetic `optimized_command` helper scales the displayed result after the original function has already run; it does not actually make command execution faster. The project calls out this distinction so that projected values are not confused with measured timings.
 
-## Results
+Task 2 uses a simplified mathematical model:
+- response time = baseline × (1 − efficiency factor)
+- durability score = baseline × (1 + reinforcement factor)
 
-No benchmark results are included yet. Results will be reported with units, test conditions, sample counts, and the method used to calculate summary statistics.
+These calculations are educational scenario projections, not physical validation.
+
+## Data integrity
+
+Measured timing CSVs and selected design-scenario outputs are generated when you run the notebooks. No fabricated benchmark measurements or claimed hardware results are committed as if they were observed.
 
 ## Disclaimer
 
-This is an educational portfolio project associated with a virtual experience. It is not a clinical device, a validated surgical control system, or evidence of medical-device safety.
+This is an educational portfolio project based on a virtual experience. It is not an actual Johnson & Johnson engineering deliverable, a clinical device, or a validated surgical robotic control system.
